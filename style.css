@@ -1,0 +1,140 @@
+/* Базовые настройки и палитра */
+:root {
+    --bg-dark: #0b0c10;
+    --card-bg: linear-gradient(135deg, #1f1235 0%, #0f081d 100%);
+    --accent-purple: #8a2be2;
+    --accent-pink: #ff007f;
+    --text-white: #ffffff;
+    --text-muted: #948da3;
+    --border-color: #2e1f47;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Основной контейнер */
+.newsletter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Декоративное свечение на фоне */
+.newsletter-card::before {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: var(--accent-pink);
+    filter: blur(100px);
+    opacity: 0.15;
+    top: -50px;
+    right: -50px;
+}
+
+/* Иконка */
+.icon-badge {
+    width: 60px;
+    height: 60px;
+    background: rgba(138, 43, 226, 0.15);
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    border-radius: 16px;
+    font-size: 28px;
+    line-height: 58px;
+    margin: 0 auto 24px;
+}
+
+/* Заголовки */
+.card-content h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.card-content p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Форма */
+.subscribe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-white);
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--accent-purple);
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 10px rgba(138, 43, 226, 0.2);
+}
+
+/* Кнопка */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+    border: none;
+    border-radius: 12px;
+    color: var(--text-white);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(255, 0, 127, 0.3);
+}
+
+/* Сноска о приватности */
+.privacy-note {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Подвал */
+.footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: rgba(148, 141, 163, 0.5);
+}
